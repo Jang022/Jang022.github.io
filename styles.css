@@ -1,0 +1,632 @@
+/* ==========================================================================
+   Design Tokens: 철저한 모노크롬(흑백) 기반의 단순미 & 통일성
+   ========================================================================== */
+:root {
+  --bg-primary: #ffffff;
+  --text-primary: #111111;
+  --text-secondary: #767676;
+  --text-tertiary: #9e9e9e;
+  
+  --border-light: #eeeeee;
+  --border-medium: #e0e0e0;
+  --border-dark: #111111;
+
+  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Apple SD Gothic Neo", sans-serif;
+  
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-full: 9999px;
+
+  --speed-fast: 0.15s ease;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 3.5rem 1.25rem;
+}
+
+/* ==========================================================================
+   Layout Container
+   ========================================================================== */
+.app-container {
+  width: 100%;
+  max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ==========================================================================
+   Header: 미니멀 타이틀 & 카운터
+   ========================================================================== */
+.app-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--text-primary);
+  padding-bottom: 0.85rem;
+}
+
+.app-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.task-counter {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Input Section: 지연 없는 원스톱 입력
+   ========================================================================== */
+.input-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-primary);
+  transition: border-color var(--speed-fast);
+}
+
+.input-wrapper:focus-within {
+  border-color: var(--border-dark);
+}
+
+.todo-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 0.85rem 1rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.todo-input::placeholder {
+  color: var(--text-tertiary);
+  font-size: 0.9rem;
+}
+
+.add-btn {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  border: none;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.55rem 1rem;
+  margin-right: 0.4rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: opacity var(--speed-fast);
+}
+
+.add-btn:hover {
+  opacity: 0.85;
+}
+
+.input-guide {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  padding-left: 0.2rem;
+}
+
+/* ==========================================================================
+   Tag Section: 태그 이름 나열 및 빠른 추가 (단순미 & 고성능)
+   ========================================================================== */
+.tag-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-bottom: 0.5rem;
+}
+
+.tag-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.tag-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.tag-input-inline {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-primary);
+  padding: 0.15rem 0.25rem 0.15rem 0.5rem;
+  transition: border-color var(--speed-fast);
+}
+
+.tag-input-inline:focus-within {
+  border-color: var(--border-dark);
+}
+
+.tag-prefix {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  margin-right: 0.2rem;
+}
+
+.new-tag-input {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  outline: none;
+  width: 110px;
+  transition: width var(--speed-fast);
+}
+
+.new-tag-input:focus {
+  width: 140px;
+}
+
+.new-tag-input::placeholder {
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
+}
+
+.tag-add-btn {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  border: none;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.55rem;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: opacity var(--speed-fast);
+  white-space: nowrap;
+}
+
+.tag-add-btn:hover {
+  opacity: 0.85;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  min-height: 28px;
+  align-items: center;
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: transparent;
+  border: 1px solid var(--border-medium);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--speed-fast);
+}
+
+.tag-chip:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+.tag-chip.active {
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg-primary);
+  font-weight: 600;
+}
+
+.tag-chip-del {
+  font-size: 0.85rem;
+  line-height: 1;
+  color: inherit;
+  opacity: 0.5;
+  padding: 0 0.1rem;
+  cursor: pointer;
+  margin-left: 0.15rem;
+  border: none;
+  background: none;
+}
+
+.tag-chip-del:hover {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Todo List: 정돈된 흑백 목록 렌더링
+   ========================================================================== */
+.list-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.todo-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.95rem 0.25rem;
+  border-bottom: 1px solid var(--border-light);
+  transition: background-color var(--speed-fast);
+}
+
+/* 태그 선택 창이 열렸을 때 하단 항목들 위로 깔끔하게 뜨도록 z-index 부여 및 가림 방지 */
+.todo-item.has-popover,
+.todo-item:has(.tag-picker-popover) {
+  z-index: 50;
+}
+
+.todo-item:hover {
+  background-color: #fafafa;
+}
+
+/* 5단계: 완료 여부 토글 버튼 (기본 x: red, 완료시 check: green) */
+.complete-toggle-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  transition: all var(--speed-fast);
+  user-select: none;
+}
+
+/* 기본 미완료 상태: x (red) */
+.complete-toggle-btn.incomplete {
+  color: #dc2626;
+  border-color: #fca5a5;
+  background-color: #fef2f2;
+}
+
+.complete-toggle-btn.incomplete:hover {
+  border-color: #dc2626;
+  background-color: #fee2e2;
+  transform: scale(1.06);
+}
+
+/* 완료 버튼 누를 시: check (green) */
+.complete-toggle-btn.completed {
+  color: #16a34a;
+  border-color: #86efac;
+  background-color: #f0fdf4;
+}
+
+.complete-toggle-btn.completed:hover {
+  border-color: #16a34a;
+  background-color: #dcfce7;
+  transform: scale(1.06);
+}
+
+/* 본문 영역 */
+.todo-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+/* 6단계: (할 일 이름   [완료]) 행 구조 */
+.todo-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.todo-title {
+  font-size: 0.975rem;
+  color: var(--text-primary);
+  word-break: break-all;
+  transition: color var(--speed-fast);
+}
+
+.todo-item.completed .todo-title {
+  text-decoration: line-through;
+  color: var(--text-tertiary);
+}
+
+/* 완료된 일 제거 버튼: [완료] */
+.completed-remove-btn {
+  background: transparent;
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.55rem;
+  cursor: pointer;
+  transition: all var(--speed-fast);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.completed-remove-btn:hover {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+/* 6단계 추가 수정: 1초간 노출, 해당 구역 연두색, 성 공 글씨 x축 완벽 정렬 */
+.success-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #dcfce7; /* 연두색 (Light Green) */
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #15803d; /* 가독성 높은 짙은 초록 글씨 */
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-indent: 0.1em; /* x축 정확한 중앙 정렬 보정 */
+  box-sizing: border-box;
+  z-index: 10;
+  pointer-events: none;
+  animation: successPop 1s ease forwards;
+}
+
+@keyframes successPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  85% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* 태그 칩 및 태그 지정 영역 */
+.todo-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  position: relative;
+}
+
+.tag-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  background-color: #f5f5f5;
+  border-radius: var(--radius-sm);
+  padding: 0.15rem 0.45rem;
+  transition: all var(--speed-fast);
+}
+
+.tag-badge:hover {
+  background-color: #e5e5e5;
+  color: var(--text-primary);
+}
+
+.tag-remove-x {
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.5;
+  margin-left: 0.1rem;
+}
+
+.tag-remove-x:hover {
+  opacity: 1;
+  color: var(--text-primary);
+}
+
+/* 태그 지정 트리거 버튼 */
+.tag-assign-trigger {
+  background: transparent;
+  border: 1px dashed var(--border-medium);
+  border-radius: var(--radius-sm);
+  color: var(--text-tertiary);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.12rem 0.45rem;
+  cursor: pointer;
+  transition: all var(--speed-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.tag-assign-trigger:hover,
+.tag-assign-trigger.active {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+}
+
+/* 존재하는 태그 선택 팝오버 (모노크롬 & 미니멀) */
+.tag-picker-popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 100;
+  background-color: var(--bg-primary);
+  border: 1.5px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  padding: 0.65rem 0.85rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  min-width: 220px;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.picker-header {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 0.35rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.picker-close {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--text-tertiary);
+}
+
+.picker-close:hover {
+  color: var(--text-primary);
+}
+
+.picker-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.picker-tag-btn {
+  background: transparent;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.5rem;
+  cursor: pointer;
+  transition: all var(--speed-fast);
+}
+
+.picker-tag-btn:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+.picker-tag-btn.selected {
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg-primary);
+  font-weight: 600;
+}
+
+.picker-empty-hint {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  padding: 0.4rem 0;
+  text-align: center;
+}
+
+.todo-item.completed .tag-badge {
+  opacity: 0.5;
+}
+
+/* 삭제 버튼: 마우스 호버 시 자연스럽게 강조 */
+.delete-btn {
+  background: none;
+  border: none;
+  color: var(--text-tertiary);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+  border-radius: var(--radius-sm);
+  transition: color var(--speed-fast);
+  flex-shrink: 0;
+}
+
+.delete-btn:hover {
+  color: var(--text-primary);
+}
+
+/* 빈 상태 */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-tertiary);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 600px) {
+  body {
+    padding: 2rem 1rem;
+  }
+  
+  .app-title {
+    font-size: 1.4rem;
+  }
+}
